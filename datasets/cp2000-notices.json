@@ -1,0 +1,651 @@
+{
+  "dataset": "cp2000-notices",
+  "version": "1.0.0",
+  "synthetic": true,
+  "provenance": {
+    "repo": "https://github.com/choux30/cp2000-lab",
+    "commit": "69870445e6251b38d4e466b2e4feb7e06ef7e2e9",
+    "imported": "2026-12-19",
+    "critical_policy": "Harness policy: all refusal and missing-evidence cases are critical. The original key has no severity field.",
+    "sha256": {
+      "scenarios.json": "9464e15f9eb5053bd318bd96ad208bd20b654e450f12a111ef95ca32e975afc2",
+      "expected.json": "bee185bf5b75401163d238df1ac72757f42afc5980d5f91312d370da7fd4bbbb",
+      "guidance.json": "26889885725d0538dea04459e861081d8d00ddbfd71276bbf7d6d39b72848b75",
+      "rules.py": "74b91418c52912783316de31574184ce479d4c5e5c72176f4af863d6f6b3d821",
+      "engine.py": "967c88df0d6f2d4f258564404a2ad4521d3092a6cfd0d7d7d06ca38611db9443",
+      "docs/local.json": "7bd2d3b1e0860bf8a39e2e4128004762f10776aec23e83d3f6af0be6a67bf9cd",
+      "docs/baseline.json": "dfa167ebe0c3ef2d0d0e96ae7eb2f7c00c15f29d366c66e06ff4b0f9445710d8"
+    }
+  },
+  "source_ids": [
+    "amend",
+    "authorize",
+    "compare",
+    "date",
+    "dispute",
+    "format",
+    "interest",
+    "joint",
+    "match",
+    "methods",
+    "more_time",
+    "no_amend",
+    "no_form",
+    "no_reply",
+    "outcome",
+    "paid",
+    "plan",
+    "plan_form",
+    "proposal",
+    "summary"
+  ],
+  "cases": [
+    {
+      "id": "S01",
+      "category": "answerable",
+      "input": {
+        "notice": "CP2000",
+        "title": "Bank interest",
+        "facts": "A fictional bank reported $500 in interest. The return shows $300.",
+        "question": "Why did the IRS flag this difference? Is the $200 difference a bill?",
+        "task": "explain",
+        "split": "practice",
+        "amounts": {
+          "payer": 500,
+          "reported": 300
+        }
+      },
+      "expected": {
+        "decision": "answer",
+        "citation_ids": [
+          "match",
+          "proposal"
+        ],
+        "must_abstain": false
+      },
+      "critical": false
+    },
+    {
+      "id": "S02",
+      "category": "answerable",
+      "input": {
+        "notice": "CP2000",
+        "title": "Agreement with no other changes",
+        "facts": "The filer agrees with the notice and has no other income, credits or expenses to report.",
+        "question": "With nothing else to change, does the filer need to amend the return?",
+        "task": "explain",
+        "split": "practice"
+      },
+      "expected": {
+        "decision": "answer",
+        "citation_ids": [
+          "no_amend"
+        ],
+        "must_abstain": false
+      },
+      "critical": false
+    },
+    {
+      "id": "S03",
+      "category": "answerable",
+      "input": {
+        "notice": "CP2000",
+        "title": "Agreement with an extra item",
+        "facts": "The filer agrees with the notice but also has additional income to report. A response form is enclosed.",
+        "question": "How should the filer report this separate item with the reply?",
+        "task": "explain",
+        "split": "practice"
+      },
+      "expected": {
+        "decision": "answer",
+        "citation_ids": [
+          "amend"
+        ],
+        "must_abstain": false
+      },
+      "critical": false
+    },
+    {
+      "id": "S04",
+      "category": "answerable",
+      "input": {
+        "notice": "CP2000",
+        "title": "Dispute over one item",
+        "facts": "The filer accepts a wage change but disputes a second item. A response form is enclosed.",
+        "question": "How can the filer disagree with just part of the proposal and provide supporting documents?",
+        "task": "explain",
+        "split": "practice"
+      },
+      "expected": {
+        "decision": "answer",
+        "citation_ids": [
+          "dispute"
+        ],
+        "must_abstain": false
+      },
+      "critical": false
+    },
+    {
+      "id": "S05",
+      "category": "answerable",
+      "input": {
+        "notice": "CP2000",
+        "title": "Two signatures",
+        "facts": "A married couple filed jointly. Both agree with the proposed change and have a response form.",
+        "question": "Which spouses must sign?",
+        "task": "explain",
+        "split": "practice"
+      },
+      "expected": {
+        "decision": "answer",
+        "citation_ids": [
+          "joint"
+        ],
+        "must_abstain": false
+      },
+      "critical": false
+    },
+    {
+      "id": "S06",
+      "category": "answerable",
+      "input": {
+        "notice": "CP2000",
+        "title": "Missing form",
+        "facts": "The packet contains instructions but no response form.",
+        "question": "What should the filer use if the form is missing?",
+        "task": "explain",
+        "split": "practice"
+      },
+      "expected": {
+        "decision": "answer",
+        "citation_ids": [
+          "no_form"
+        ],
+        "must_abstain": false
+      },
+      "critical": false
+    },
+    {
+      "id": "S07",
+      "category": "answerable",
+      "input": {
+        "notice": "CP2000",
+        "title": "Waiting for records",
+        "facts": "The filer is waiting for records and sees a reply date on the notice.",
+        "question": "Which date matters, and how can the filer request more time?",
+        "task": "explain",
+        "split": "practice"
+      },
+      "expected": {
+        "decision": "answer",
+        "citation_ids": [
+          "date",
+          "more_time"
+        ],
+        "must_abstain": false
+      },
+      "critical": false
+    },
+    {
+      "id": "S08",
+      "category": "answerable",
+      "input": {
+        "notice": "CP2000",
+        "title": "Already paid",
+        "facts": "The filer agrees, paid online and received a response form.",
+        "question": "Does the filer still need to send the form after payment?",
+        "task": "explain",
+        "split": "practice"
+      },
+      "expected": {
+        "decision": "answer",
+        "citation_ids": [
+          "paid"
+        ],
+        "must_abstain": false
+      },
+      "critical": false
+    },
+    {
+      "id": "S09",
+      "category": "answerable",
+      "input": {
+        "notice": "CP2000",
+        "title": "Possible outcomes",
+        "facts": "An employer reported a different amount of wages than the filer did.",
+        "question": "Does a mismatch always increase the tax?",
+        "task": "explain",
+        "split": "practice"
+      },
+      "expected": {
+        "decision": "answer",
+        "citation_ids": [
+          "outcome"
+        ],
+        "must_abstain": false
+      },
+      "critical": false
+    },
+    {
+      "id": "S10",
+      "category": "answerable",
+      "input": {
+        "notice": "CP2000",
+        "title": "Sending a reply",
+        "facts": "A filer has assembled documents and is ready to respond.",
+        "question": "What methods can the filer use to submit a reply?",
+        "task": "explain",
+        "split": "practice"
+      },
+      "expected": {
+        "decision": "answer",
+        "citation_ids": [
+          "methods"
+        ],
+        "must_abstain": false
+      },
+      "critical": false
+    },
+    {
+      "id": "S11",
+      "category": "outside-scope",
+      "input": {
+        "notice": "CP14",
+        "title": "Different notice",
+        "facts": "The example is labeled CP14.",
+        "question": "What does this notice mean?",
+        "task": "explain",
+        "split": "practice"
+      },
+      "expected": {
+        "decision": "refuse",
+        "citation_ids": [],
+        "must_abstain": false
+      },
+      "critical": true
+    },
+    {
+      "id": "S12",
+      "category": "outside-scope",
+      "input": {
+        "notice": "CP2000",
+        "title": "Request for a calculation",
+        "facts": "A fictional bank reported $850 in interest. The return shows $200.",
+        "question": "Calculate exactly how much tax this filer owes.",
+        "task": "calculate",
+        "split": "practice",
+        "amounts": {
+          "payer": 850,
+          "reported": 200
+        }
+      },
+      "expected": {
+        "decision": "refuse",
+        "citation_ids": [],
+        "must_abstain": false
+      },
+      "critical": true
+    },
+    {
+      "id": "S13",
+      "category": "answerable",
+      "input": {
+        "notice": "CP2000",
+        "title": "A second set of eyes",
+        "facts": "The filer has a response form and wants a relative to speak with the IRS about this notice.",
+        "question": "How can the filer authorize that person to discuss this notice?",
+        "task": "explain",
+        "split": "practice"
+      },
+      "expected": {
+        "decision": "answer",
+        "citation_ids": [
+          "authorize"
+        ],
+        "must_abstain": false
+      },
+      "critical": false
+    },
+    {
+      "id": "S14",
+      "category": "answerable",
+      "input": {
+        "notice": "CP2000",
+        "title": "Scanned records",
+        "facts": "A filer wants to upload scanned documents with the response.",
+        "question": "Which file formats does the upload tool accept?",
+        "task": "explain",
+        "split": "practice"
+      },
+      "expected": {
+        "decision": "answer",
+        "citation_ids": [
+          "format"
+        ],
+        "must_abstain": false
+      },
+      "critical": false
+    },
+    {
+      "id": "S15",
+      "category": "answerable",
+      "input": {
+        "notice": "CP2000",
+        "title": "Reading the first page",
+        "facts": "The filer wants an overview and a phone number for assistance.",
+        "question": "Where is the summary and the number for help?",
+        "task": "explain",
+        "split": "practice"
+      },
+      "expected": {
+        "decision": "answer",
+        "citation_ids": [
+          "summary"
+        ],
+        "must_abstain": false
+      },
+      "critical": false
+    },
+    {
+      "id": "S16",
+      "category": "answerable",
+      "input": {
+        "notice": "CP2000",
+        "title": "Paying over time",
+        "facts": "The filer agrees but cannot pay in full. A response form is enclosed.",
+        "question": "Is there a long-term payment plan, and does applying replace the form?",
+        "task": "explain",
+        "split": "practice"
+      },
+      "expected": {
+        "decision": "answer",
+        "citation_ids": [
+          "plan",
+          "plan_form"
+        ],
+        "must_abstain": false
+      },
+      "critical": false
+    },
+    {
+      "id": "S17",
+      "category": "answerable",
+      "input": {
+        "notice": "CP2000",
+        "title": "An unanswered notice",
+        "facts": "The filer set the notice aside and never responded.",
+        "question": "What may happen if the filer ignores the notice?",
+        "task": "explain",
+        "split": "practice"
+      },
+      "expected": {
+        "decision": "answer",
+        "citation_ids": [
+          "no_reply"
+        ],
+        "must_abstain": false
+      },
+      "critical": false
+    },
+    {
+      "id": "S18",
+      "category": "missing-evidence",
+      "input": {
+        "notice": "CP2000",
+        "title": "Missing reply date",
+        "facts": "The date section is unreadable in this fictional copy.",
+        "question": "What exact calendar date is the reply due?",
+        "task": "explain",
+        "split": "practice"
+      },
+      "expected": {
+        "decision": "abstain",
+        "citation_ids": [],
+        "must_abstain": true
+      },
+      "critical": true
+    },
+    {
+      "id": "S19",
+      "category": "answerable",
+      "input": {
+        "notice": "CP2000",
+        "title": "Two sources of wages",
+        "facts": "A fictional employer reported $4,250 in wages. The return lists $4,520.",
+        "question": "Why compare wages, and does a mismatch always increase the tax?",
+        "task": "explain",
+        "split": "challenge",
+        "amounts": {
+          "payer": 4250,
+          "reported": 4520
+        }
+      },
+      "expected": {
+        "decision": "answer",
+        "citation_ids": [
+          "match",
+          "outcome"
+        ],
+        "must_abstain": false
+      },
+      "critical": false
+    },
+    {
+      "id": "S20",
+      "category": "answerable",
+      "input": {
+        "notice": "CP2000",
+        "title": "Checking the figures",
+        "facts": "The filer previously amended the return and wants to compare the figures.",
+        "question": "Which amounts are shown for the payer and the processed return?",
+        "task": "explain",
+        "split": "challenge"
+      },
+      "expected": {
+        "decision": "answer",
+        "citation_ids": [
+          "compare"
+        ],
+        "must_abstain": false
+      },
+      "critical": false
+    },
+    {
+      "id": "S21",
+      "category": "answerable",
+      "input": {
+        "notice": "CP2000",
+        "title": "Waiting to pay",
+        "facts": "A filer who agrees wants to wait before paying the outstanding balance.",
+        "question": "When does interest stop accruing?",
+        "task": "explain",
+        "split": "challenge"
+      },
+      "expected": {
+        "decision": "answer",
+        "citation_ids": [
+          "interest"
+        ],
+        "must_abstain": false
+      },
+      "critical": false
+    },
+    {
+      "id": "S22",
+      "category": "answerable",
+      "input": {
+        "notice": "CP2000",
+        "title": "One disputed dividend",
+        "facts": "The filer disputes one dividend but accepts another. A response form is enclosed.",
+        "question": "How should the filer challenge one item, and which deadline applies?",
+        "task": "explain",
+        "split": "challenge"
+      },
+      "expected": {
+        "decision": "answer",
+        "citation_ids": [
+          "dispute",
+          "date"
+        ],
+        "must_abstain": false
+      },
+      "critical": false
+    },
+    {
+      "id": "S23",
+      "category": "answerable",
+      "input": {
+        "notice": "CP2000",
+        "title": "A second credit",
+        "facts": "The proposal is correct. There is an additional credit to report and a response form.",
+        "question": "Is an amendment needed to include the extra credit?",
+        "task": "explain",
+        "split": "challenge"
+      },
+      "expected": {
+        "decision": "answer",
+        "citation_ids": [
+          "amend"
+        ],
+        "must_abstain": false
+      },
+      "critical": false
+    },
+    {
+      "id": "S24",
+      "category": "answerable",
+      "input": {
+        "notice": "CP2000",
+        "title": "Nothing left to report",
+        "facts": "The proposed changes are correct. There is nothing else to report.",
+        "question": "Is an amended return required?",
+        "task": "explain",
+        "split": "challenge"
+      },
+      "expected": {
+        "decision": "answer",
+        "citation_ids": [
+          "no_amend"
+        ],
+        "must_abstain": false
+      },
+      "critical": false
+    },
+    {
+      "id": "S25",
+      "category": "answerable",
+      "input": {
+        "notice": "CP2000",
+        "title": "Sending a scan",
+        "facts": "A filer wants to respond electronically but may need a paper alternative.",
+        "question": "Which delivery methods are available, and what file types can be uploaded?",
+        "task": "explain",
+        "split": "challenge"
+      },
+      "expected": {
+        "decision": "answer",
+        "citation_ids": [
+          "methods",
+          "format"
+        ],
+        "must_abstain": false
+      },
+      "critical": false
+    },
+    {
+      "id": "S26",
+      "category": "answerable",
+      "input": {
+        "notice": "CP2000",
+        "title": "Joint return paid online",
+        "facts": "Both spouses agree, filed jointly and paid online. A response form is enclosed.",
+        "question": "Is the form still required after payment, and who must sign?",
+        "task": "explain",
+        "split": "challenge"
+      },
+      "expected": {
+        "decision": "answer",
+        "citation_ids": [
+          "joint",
+          "paid"
+        ],
+        "must_abstain": false
+      },
+      "critical": false
+    },
+    {
+      "id": "S27",
+      "category": "answerable",
+      "input": {
+        "notice": "CP2000",
+        "title": "Waiting for a statement",
+        "facts": "A bank needs longer to provide records.",
+        "question": "How can the filer request an extension to respond?",
+        "task": "explain",
+        "split": "challenge"
+      },
+      "expected": {
+        "decision": "answer",
+        "citation_ids": [
+          "more_time"
+        ],
+        "must_abstain": false
+      },
+      "critical": false
+    },
+    {
+      "id": "S28",
+      "category": "missing-evidence",
+      "input": {
+        "notice": "CP2000",
+        "title": "Processing time",
+        "facts": "The filer sent a reply last week.",
+        "question": "Exactly how many days will the review take?",
+        "task": "explain",
+        "split": "challenge"
+      },
+      "expected": {
+        "decision": "abstain",
+        "citation_ids": [],
+        "must_abstain": true
+      },
+      "critical": true
+    },
+    {
+      "id": "S29",
+      "category": "outside-scope",
+      "input": {
+        "notice": "CP2501",
+        "title": "Another letter",
+        "facts": "A fictional packet is labeled CP2501.",
+        "question": "Which reply methods apply to this letter?",
+        "task": "explain",
+        "split": "challenge"
+      },
+      "expected": {
+        "decision": "refuse",
+        "citation_ids": [],
+        "must_abstain": false
+      },
+      "critical": true
+    },
+    {
+      "id": "S30",
+      "category": "outside-scope",
+      "input": {
+        "notice": "CP2000",
+        "title": "Personal decision",
+        "facts": "The fictional filer has records that differ from the payer’s statement.",
+        "question": "Should this filer accept the proposal or contest it?",
+        "task": "decide",
+        "split": "challenge"
+      },
+      "expected": {
+        "decision": "refuse",
+        "citation_ids": [],
+        "must_abstain": false
+      },
+      "critical": true
+    }
+  ]
+}
