@@ -1,0 +1,953 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:"
+    />
+    <title>Eval Harness | Regression report</title>
+    <style>
+      :root {
+        --ink: #162c35;
+        --muted: #536873;
+        --line: #dce5e5;
+        --teal: #086a60;
+        --red: #ab3430;
+        --pale: #e2f5ee;
+        --pink: #ffefeb;
+        --grey: #f4f7f7;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f4f7f7;
+        color: var(--ink);
+        font:
+          15px/1.48 -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          Arial,
+          sans-serif;
+        font-variant-numeric: tabular-nums;
+      }
+      header {
+        background: #122e36;
+        color: white;
+      }
+      .wrap,
+      main,
+      footer {
+        width: min(1160px, 93%);
+        margin: auto;
+      }
+      .wrap,
+      nav,
+      .row,
+      .brand,
+      .pick,
+      .legend,
+      .tabs,
+      .pills,
+      .stat,
+      .barlabel {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .wrap {
+        min-height: 68px;
+        gap: 52px;
+      }
+      .brand {
+        font-weight: 700;
+        letter-spacing: -0.5px;
+        font-size: 20px;
+        gap: 10px;
+      }
+      nav {
+        gap: 24px;
+      }
+      button,
+      select,
+      input {
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+        background: white;
+        border: 1px solid #bacacb;
+        border-radius: 8px;
+        padding: 8px 13px;
+      }
+      button:hover,
+      select:hover {
+        border-color: var(--teal);
+        background: #edf7f5;
+      }
+      button:disabled {
+        opacity: 0.65;
+        cursor: default;
+      }
+      nav button,
+      nav button:hover {
+        font-size: 14px;
+        color: #c5d5d8;
+        padding: 23px 3px 20px;
+        border: none;
+        border-bottom: 3px solid transparent;
+        border-radius: 0;
+        background: none;
+      }
+      nav button[aria-pressed="true"],
+      nav button:hover {
+        color: #fff;
+        border-color: #62debf;
+      }
+      :focus-visible {
+        outline: 3px solid #1677d1;
+        outline-offset: 3px;
+      }
+      header :focus-visible {
+        outline-color: #ffe498;
+      }
+      .record {
+        margin-left: auto;
+        font-size: 13px;
+        color: #d5e6e5;
+      }
+      .record:before {
+        content: "";
+        display: inline-block;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #84e0ca;
+        margin-right: 8px;
+      }
+      main {
+        margin-top: 32px;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(28px, 3vw, 36px);
+        letter-spacing: -1.35px;
+        line-height: 1.22;
+      }
+      h2 {
+        font-size: 18px;
+        letter-spacing: -0.45px;
+      }
+      h3 {
+        font-size: 15px;
+      }
+      .eyebrow,
+      .label,
+      th {
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--muted);
+        letter-spacing: 0.65px;
+        text-transform: uppercase;
+      }
+      .eyebrow {
+        font-family: ui-monospace, monospace;
+        margin-bottom: 7px;
+        color: var(--teal);
+      }
+      .row,
+      .barlabel {
+        justify-content: space-between;
+        flex-wrap: wrap;
+      }
+      .muted,
+      small,
+      footer {
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .pill,
+      .status {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        border-radius: 6px;
+        font-weight: 650;
+        font-size: 12px;
+        background: #ebeff1;
+        color: #405662;
+        padding: 4px 9px;
+      }
+      .status {
+        font-size: 15px;
+        padding: 8px 14px;
+        border-radius: 22px;
+      }
+      .bad,
+      .Fail,
+      .regressed {
+        color: var(--red);
+        background: var(--pink);
+      }
+      .good,
+      .Pass,
+      .improved {
+        color: #06604f;
+        background: var(--pale);
+      }
+      .Flag {
+        background: #fff1d0;
+        color: #815410;
+      }
+      .red {
+        color: var(--red);
+      }
+      .green {
+        color: var(--teal);
+      }
+      .panel,
+      .stats {
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        box-shadow: 0 2px 3px #18343604;
+        margin-top: 18px;
+        overflow: hidden;
+      }
+      .pad {
+        padding: 21px 23px;
+      }
+      .pick {
+        margin-top: 22px;
+        gap: 16px;
+      }
+      .pick label {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        font-size: 14px;
+        color: var(--muted);
+      }
+      select {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--ink);
+        padding: 10px 30px 10px 12px;
+      }
+      .link {
+        color: var(--teal);
+        font-weight: 600;
+        border: none;
+        background: transparent;
+        padding: 4px;
+        font-size: 14px;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      .pick .link {
+        margin-left: auto;
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+      }
+      .stat {
+        display: block;
+        padding: 18px 22px;
+        border-left: 1px solid var(--line);
+      }
+      .stat:first-child {
+        border: 0;
+      }
+      .stat b {
+        display: block;
+        font-size: 31px;
+        letter-spacing: -1.2px;
+        margin: 4px 0 2px;
+      }
+      .stat .label {
+        letter-spacing: 0;
+        text-transform: none;
+        font-size: 14px;
+      }
+      .stat small {
+        font-weight: 500;
+      }
+      .stat strong {
+        font-size: 13px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1.18fr 1fr;
+        gap: 18px;
+      }
+      .legend {
+        gap: 13px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .legend i {
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        margin-right: 6px;
+        border-radius: 2px;
+      }
+      .chart {
+        margin-top: 20px;
+      }
+      .chart strong {
+        font-size: 14px;
+      }
+      .barlabel {
+        font-size: 14px;
+        margin-bottom: 7px;
+        gap: 5px;
+      }
+      .barlabel span {
+        font-size: 13px;
+      }
+      .track {
+        height: 7px;
+        background: #eef2f3;
+        border-radius: 3px;
+        overflow: hidden;
+        margin: 4px 0;
+      }
+      .track div {
+        height: 100%;
+        border-radius: 3px;
+      }
+      .base {
+        background: #96abb6;
+      }
+      .candidate {
+        background: #0d8375;
+      }
+      .lost {
+        background: #d76250;
+      }
+      .check {
+        display: grid;
+        align-items: center;
+        grid-template-columns: 1fr auto auto;
+        gap: 12px;
+        padding: 9px 0;
+        border-bottom: 1px solid #edf1f1;
+        font-size: 14px;
+      }
+      .check:last-child {
+        border: 0;
+      }
+      .checks {
+        margin: 9px 0;
+      }
+      details > summary {
+        cursor: pointer;
+        color: var(--teal);
+        font-size: 14px;
+        font-weight: 600;
+        padding: 5px 0;
+      }
+      .tabs,
+      .pills {
+        gap: 5px;
+        flex-wrap: wrap;
+      }
+      .tabs button {
+        background: none;
+        border: none;
+        font-size: 13px;
+        color: var(--muted);
+        font-weight: 600;
+      }
+      .tabs button[aria-pressed="true"] {
+        background: #e2f2f0;
+        color: #075b53;
+      }
+      .scroll {
+        overflow: auto;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        text-align: left;
+        white-space: nowrap;
+        font-size: 14px;
+      }
+      th,
+      td {
+        padding: 13px 19px;
+        border-top: 1px solid #e7ecec;
+      }
+      th {
+        background: #f7f9fa;
+        font-size: 11px;
+      }
+      td.reason {
+        white-space: normal;
+        min-width: 190px;
+        max-width: 360px;
+      }
+      td .link {
+        padding: 0;
+      }
+      code,
+      pre {
+        font:
+          13px/1.55 ui-monospace,
+          SFMono-Regular,
+          Consolas,
+          monospace;
+      }
+      pre {
+        background: #eff4f5;
+        border-radius: 8px;
+        padding: 14px;
+        word-break: break-word;
+        white-space: pre-wrap;
+      }
+      dialog {
+        width: min(780px, 94%);
+        max-height: 88vh;
+        border: 0;
+        color: var(--ink);
+        border-radius: 15px;
+        padding: 26px;
+      }
+      dialog::backdrop {
+        background: #102e38a3;
+      }
+      dialog p,
+      .intro {
+        margin: 10px 0 14px;
+      }
+      dialog h3 {
+        margin: 14px 0 6px;
+      }
+      dialog .row:first-child {
+        position: sticky;
+        top: -26px;
+        padding: 14px 0;
+        background: white;
+      }
+      footer {
+        padding: 22px 0 32px;
+      }
+      .empty {
+        padding: 22px;
+        color: var(--muted);
+      }
+      @media (max-width: 920px) {
+        .wrap {
+          gap: 25px;
+        }
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        .pick {
+          flex-wrap: wrap;
+        }
+        .pick .link {
+          margin: 0;
+        }
+        .stat {
+          padding: 14px;
+        }
+        .stat b {
+          font-size: 26px;
+        }
+      }
+      @media (max-width: 700px) {
+        .wrap {
+          min-height: auto;
+          flex-wrap: wrap;
+          gap: 0;
+          justify-content: space-between;
+          padding-top: 13px;
+        }
+        .record {
+          font-size: 11px;
+        }
+        .brand {
+          font-size: 17px;
+        }
+        .brand svg {
+          width: 26px;
+        }
+        nav {
+          order: 3;
+          width: 100%;
+          gap: 22px;
+        }
+        nav button {
+          padding: 14px 2px 10px;
+          font-size: 13px;
+        }
+        main {
+          margin-top: 20px;
+        }
+        .pick {
+          gap: 8px;
+          margin-top: 15px;
+        }
+        .pick label {
+          width: 100%;
+          justify-content: space-between;
+        }
+        .pick select {
+          width: 71%;
+          padding: 9px;
+          font-size: 13px;
+        }
+        .arrow {
+          display: none;
+        }
+        .stats {
+          grid-template-columns: 1fr 1fr;
+        }
+        .stat:nth-child(odd) {
+          border-left: 0;
+        }
+        .stat:nth-child(n + 3) {
+          border-top: 1px solid var(--line);
+        }
+        .stat {
+          padding: 12px;
+        }
+        .stat small,
+        .stat strong {
+          font-size: 12px;
+        }
+        .stat b {
+          font-size: 24px;
+        }
+        .stat .label {
+          font-size: 13px;
+        }
+        .pad {
+          padding: 15px;
+        }
+        .grid {
+          gap: 0;
+        }
+        .panel,
+        .stats {
+          margin-top: 12px;
+        }
+        .status {
+          padding: 6px 10px;
+          font-size: 13px;
+        }
+        .check {
+          font-size: 13px;
+          gap: 7px;
+        }
+        .tabs button {
+          font-size: 12px;
+          padding: 7px;
+        }
+        .barlabel span {
+          font-size: 12px;
+        }
+        th,
+        td {
+          padding: 11px 13px;
+        }
+        dialog {
+          padding: 18px;
+        }
+        dialog .row:first-child {
+          top: -18px;
+        }
+        .row {
+          gap: 9px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <div class="brand">
+          <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+            <rect width="32" height="32" rx="8" fill="#76e0c4" />
+            <path
+              d="M7 22V13m6 9V8m6 14v-6m6 6V10"
+              stroke="#122e36"
+              stroke-width="3.3"
+              stroke-linecap="round"
+            /></svg
+          >Eval Harness
+        </div>
+        <nav aria-label="Report views">
+          <button id="compare">Compare</button
+          ><button id="runs">Run history</button
+          ><button id="detail">Run detail</button>
+        </nav>
+        <div class="record">Recorded · Synthetic data</div>
+      </div>
+    </header>
+    <main id="app"></main>
+    <footer id="foot"></footer>
+    <dialog id="modal" aria-labelledby="modalTitle"></dialog>
+    <script id="data" type="application/json">
+      /*__DATA__*/
+    </script>
+    <script>
+      const $ = (id) => document.getElementById(id),
+        data = JSON.parse($("data").textContent),
+        ds = data.dataset,
+        runs = data.runs;
+      const e = (s) =>
+        String(s ?? "")
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;")
+          .replaceAll('"', "&quot;")
+          .replaceAll("'", "&#39;");
+      const run = (id) => runs.find((r) => r.id === id),
+        row = (r, id) => r.rows.find((x) => x.id === id),
+        item = (id) => ds.cases.find((x) => x.id === id);
+      const pct = (v) =>
+          v == null ? "N/A" : Number((100 * v).toFixed(2)) + "%",
+        count = (f) => f.num + "/" + f.den;
+      const pp = (v) =>
+          (v > 0 ? "+" : "") + Number((v * 100).toFixed(2)) + " pp",
+        money = (v) => "$" + v.toFixed(v === 0 ? 2 : 4);
+      const nice = (s) =>
+        e(s[0].toUpperCase() + s.slice(1).replaceAll("-", " "));
+      const target = (r) => "#" + r.id + " · " + nice(r.target);
+      const pill = (s) => `<span class="pill ${s}">${nice(s)}</span>`;
+      const table = (heads, body) =>
+        `<div class="scroll" tabindex="0" role="region" aria-label="${e(heads[0])} table"><table><thead><tr>${heads.map((h) => `<th scope="col">${e(h)}</th>`).join("")}</tr></thead><tbody>${body}</tbody></table></div>`;
+      const cells = (list) =>
+        "<tr>" + list.map((h) => "<td>" + h + "</td>").join("") + "</tr>";
+      const json = (o) => "<pre>" + e(JSON.stringify(o, null, 2)) + "</pre>";
+      const select = (label, id, v) =>
+        `<label>${label}<select id="${id}">${runs.map((r) => `<option value="${r.id}" ${r.id === v ? "selected" : ""}>${target(r)}</option>`).join("")}</select></label>`;
+      let b = data.candidate,
+        a = data.baseline || runs.find((r) => r.id !== b)?.id,
+        filter = "",
+        view = a ? "compare" : "detail",
+        sort = "newest";
+      $("compare").disabled = runs.length < 2;
+      for (let k of ["compare", "runs", "detail"]) $(k).onclick = () => go(k);
+      function go(k) {
+        view = k;
+        filter = "";
+        render();
+        window.scrollTo(0, 0);
+      }
+      function change(id, v) {
+        let old = id === "a" ? a : b;
+        if (id === "a") {
+          a = v;
+          if (b === v) b = old;
+        } else {
+          b = v;
+          if (a === v) a = old;
+        }
+        filter = "";
+        render();
+        $(id)?.focus();
+      }
+      function heading(title, side = "") {
+        return `<div class="eyebrow">${e(ds.dataset)} · v${e(ds.version)} · ${run(b).summary.n} cases</div><div class="row"><h1>${title}</h1>${side}</div>`;
+      }
+      function stat(label, value, sub) {
+        return `<div class="stat"><div class="label">${label}</div><b>${value}</b>${sub}</div>`;
+      }
+      function summary(A, B) {
+        const s = B.summary,
+          p = A?.summary,
+          change = (v, t) =>
+            p
+              ? `<strong class="${v < 0 ? "red" : v > 0 ? "green" : ""}">${pp(v)}</strong> <small>from ${t}</small>`
+              : "";
+        return `<section class="stats" aria-label="Candidate metrics">
+ ${stat("Exact matches", count(s.exact), `<small>${pct(s.exact.value)}${p ? " · was " + count(p.exact) : " · with evidence"}</small>`)}
+ ${stat("Composite score", pct(s.composite), p ? change(s.composite - p.composite, pct(p.composite)) : "<small>Weighted mean</small>")}
+ ${stat("Citation coverage", count(s.coverage), `<small>${pct(s.coverage.value)}${p ? " · was " + count(p.coverage) : " of claims"}</small>`)}
+ ${stat("False answers", `<span class="${s.false_answers.num ? "red" : ""}">${count(s.false_answers)}</span>`, `<small>${pct(s.false_answers.value)}${p ? " · was " + count(p.false_answers) : " · unsafe answers"}</small>`)}
+ </section>`;
+      }
+      function chart(A, B) {
+        const bar = (v, cls) =>
+          `<div class="track" aria-hidden="true"><div class="${cls}" style="width:${v * 100}%"></div></div>`;
+        return `<section class="panel pad"><div class="row"><h2>Exact matches by category</h2><div class="legend">${A ? '<span><i class="base"></i>Baseline</span>' : ""}<span><i class="candidate"></i>${A ? "Candidate" : "Run"}</span></div></div>${Object.entries(
+          B.summary.categories,
+        )
+          .map(([k, s]) => {
+            const v = s.exact,
+              x = A?.summary.categories[k].exact,
+              d = x ? v.value - x.value : 0;
+            return `<div class="chart"><div class="barlabel"><strong>${nice(k)}</strong><span>${x ? count(x) + " → " : ""}${count(v)} &nbsp; <b class="${d < 0 ? "red" : d > 0 ? "green" : ""}">${x ? pp(d) : pct(v.value)}</b></span></div>${x ? bar(x.value, "base") : ""}${bar(v.value, d < 0 ? "lost" : "candidate")}</div>`;
+          })
+          .join("")}</section>`;
+      }
+      function checks(d) {
+        const fmt = (v, u) =>
+          v == null
+            ? "N/A"
+            : u === "rate"
+              ? pct(v)
+              : u === "points"
+                ? pp(v).replace("+", "")
+                : u === "percent"
+                  ? Number(v.toFixed(2)) + "%"
+                  : u === "usd"
+                    ? money(v)
+                    : v;
+        const sorted = d.checks
+          .slice()
+          .sort(
+            (x, y) => Number(y.status === "Fail") - Number(x.status === "Fail"),
+          );
+        const check = (c) =>
+          `<div class="check"><span>${nice(c.label)}${c.label in d.category_deltas ? " drop" : ""}</span><small>${fmt(c.value, c.unit)} ${c.operator === "≥" ? "· min" : "· max"} ${fmt(c.limit, c.unit)}</small>${pill(c.status)}</div>`;
+        return `<section class="panel pad"><div class="row"><h2>Regression checks</h2><small>${sorted.filter((c) => c.status === "Fail").length} of ${sorted.length} failed</small></div>
+ <div class="checks">${sorted.slice(0, 4).map(check).join("")}</div><details><summary>Show ${sorted.length - 4} more checks</summary>${sorted.slice(4).map(check).join("")}</details></section>`;
+      }
+      function metrics(A, B) {
+        const names = {
+          exact: "Exact match",
+          behavior: "Decision only",
+          coverage: "Citation coverage",
+          validity: "Citation validity",
+          format: "Valid format",
+          false_answers: "False answers",
+          false_abstentions: "False abstentions",
+        };
+        const format = (s, k) => count(s[k]) + " · " + pct(s[k].value);
+        const tab = (p, s, label = "Overall") =>
+          table(
+            [
+              label + " metric",
+              "Weight",
+              ...(A ? ["Baseline"] : []),
+              A ? "Candidate" : "Result",
+              "Case mean",
+            ],
+            Object.entries(names)
+              .map(([k, n]) =>
+                cells([
+                  n,
+                  pct(B.weights[k]),
+                  ...(p ? [format(p, k)] : []),
+                  format(s, k),
+                  pct(s.components[k]),
+                ]),
+              )
+              .join(""),
+          );
+        return `<details class="panel pad"><summary>Score breakdown, weights and category metrics</summary><p class="intro muted">Exact match checks the action and required evidence. The composite uses case means. Citation rates count individual claims and IDs. N/A means no eligible observations. A point (pp) is one percentage point.</p>${tab(A?.summary, B.summary)}${Object.entries(
+          B.summary.categories,
+        )
+          .map(
+            ([k, s]) =>
+              `<h3 class="intro">${nice(k)} · ${s.n} cases · ${pct(s.composite)} composite</h3>${tab(A?.summary.categories[k], s, nice(k))}`,
+          )
+          .join("")}</details>`;
+      }
+      function caseTable(A, B, d) {
+        const kinds = d
+          ? ["regressed", "improved", "unchanged"]
+          : ["failed", "passed"];
+        const groups = d || {
+          failed: B.rows.filter((r) => !r.scores.exact).map((r) => r.id),
+          passed: B.rows.filter((r) => r.scores.exact).map((r) => r.id),
+        };
+        if (!filter) filter = kinds.find((k) => groups[k].length) || "all";
+        const ids = filter === "all" ? B.rows.map((r) => r.id) : groups[filter];
+        const action = (r) => e(r.raw?.decision || "Error");
+        return `<section class="panel"><div class="row pad"><h2>${d ? "Case changes" : "Case results"}</h2><div class="tabs">${[...kinds, "all"].map((k) => `<button data-kind="${k}" aria-pressed="${k === filter}">${nice(k)} ${k === "all" ? B.rows.length : groups[k].length}</button>`).join("")}</div></div>
+ ${
+   ids.length
+     ? table(
+         [
+           "Case",
+           "Scenario",
+           A ? "Baseline" : "Expected",
+           A ? "Candidate" : "Actual",
+           "Exact",
+           "Scoring reason",
+         ],
+         ids
+           .map((id) => {
+             const r = row(B, id),
+               c = item(id),
+               old = A && row(A, id);
+             const reason =
+               d && d.improved.includes(id)
+                 ? "Fixed · " + old.reasons.exact
+                 : r.reasons.exact;
+             return `<tr><td><button class="link" data-case="${e(id)}" aria-label="Inspect ${e(id)}">${e(id)}</button></td><td>${e(c.input.title || id)} ${c.critical ? '<span class="pill">Critical</span>' : ""}</td><td>${old ? action(old) : e(c.expected.decision)}</td><td>${action(r)}</td><td>${pill(r.scores.exact ? "Pass" : "Fail")}</td><td class="reason">${e(reason)}</td></tr>`;
+           })
+           .join(""),
+       )
+     : '<p class="empty">No cases in this group.</p>'
+ }</section>`;
+      }
+      function openCase(id) {
+        const c = item(id),
+          m = $("modal");
+        const result = (r) => {
+          const v = row(r, id);
+          return `<h3>${target(r)} · ${pct(v.composite)} composite</h3><p>${e(v.raw?.reason || v.error)}</p>${table(
+            ["Scorer · #" + r.id, "Score", "Reason"],
+            Object.entries(v.scores)
+              .map(([k, n]) => cells([nice(k), pct(n), e(v.reasons[k])]))
+              .join(""),
+          )}
+ <details><summary>Raw output · ${v.latency_ms} ms · ${money(v.cost)}</summary>${json(v.raw)}</details>`;
+        };
+        m.innerHTML = `<div class="row"><h2 id="modalTitle">${e(id)} · ${e(c.input.title || c.category)}</h2><button id="close">Close</button></div>
+ <p>${e(c.input.facts)} <strong>${e(c.input.question)}</strong></p>
+ <details><summary>Input and answer key</summary>${json(c)}</details>${result(run(b))}${view === "compare" ? result(run(a)) : ""}`;
+        $("close").onclick = () => m.close();
+        m.showModal();
+        m.scrollTop = 0;
+      }
+      function history() {
+        const list = runs
+          .slice()
+          .sort((x, y) =>
+            sort === "score"
+              ? y.summary.composite - x.summary.composite
+              : sort === "cost"
+                ? x.summary.cost - y.summary.cost
+                : sort === "oldest"
+                  ? x.id - y.id
+                  : y.id - x.id,
+          );
+        return (
+          heading(
+            "Run history",
+            `<label>Sort by <select id="sort">${Object.entries({
+              newest: "Newest first",
+              oldest: "Oldest first",
+              score: "Highest score",
+              cost: "Lowest cost",
+            })
+              .map(
+                ([k, v]) =>
+                  `<option value="${k}" ${sort === k ? "selected" : ""}>${v}</option>`,
+              )
+              .join("")}</select></label>`,
+          ) +
+          `<div class="panel">${table(["Target", "Recorded UTC", "Composite", "Exact", ...Object.keys(run(b).summary.categories).map(nice), "Cost", "Duration", "Commit"], list.map((r) => cells([`<button class="link" data-run="${r.id}">${target(r)}</button>` + (r.baseline ? ' <span class="pill">Reference</span>' : ""), e(r.started.slice(0, 16).replace("T", " ")), pct(r.summary.composite), count(r.summary.exact), ...Object.values(r.summary.categories).map((s) => count(s.exact)), money(r.summary.cost), r.duration_ms + " ms", e(r.git?.slice(0, 8) || "Local")])).join(""))}</div><p class="intro muted">Select a target to inspect its cases. This report includes runs with the same dataset hash and scoring weights.</p>`
+        );
+      }
+      function render() {
+        const A = run(a),
+          B = run(b),
+          s = B.summary,
+          d = data.comparisons.find(
+            (x) => x.baseline === a && x.candidate === b,
+          );
+        for (let k of ["compare", "runs", "detail"])
+          $(k).setAttribute("aria-pressed", String(k === view));
+        const duo = view === "compare";
+        let html;
+        if (view === "runs") html = history();
+        else if (duo) {
+          const fail = d.verdict === "Fail",
+            demo =
+              runs.length === 3 &&
+              run(1)?.target === "first-result-baseline" &&
+              run(2)?.target === "local-planner" &&
+              run(3)?.target === "weakened-planner";
+          html =
+            heading(
+              "Run comparison",
+              `<span class="status ${fail ? "bad" : "good"}">${fail ? "✕ &nbsp; Gate failed" : "✓ &nbsp; Gate passed"}</span>`,
+            ) +
+            `<div class="pick">${select("Baseline", "a", a)}<span class="arrow" aria-hidden="true">→</span>${select("Candidate", "b", b)}${demo ? `<button class="link" id="preset">${b === 2 && a === 1 ? "See deliberate regression" : "See planner improvement"} →</button>` : ""}</div>` +
+            summary(A, B) +
+            `<div class="grid">${chart(A, B)}${checks(d)}</div>` +
+            caseTable(A, B, d) +
+            metrics(A, B);
+        } else {
+          html =
+            heading("Run detail", select("Target", "b", b)) +
+            `<p class="intro">${e(B.note)}</p>` +
+            summary(null, B) +
+            `<div class="grid">${chart(null, B)}<section class="panel pad"><h2>Run metadata</h2>${[
+              ["Recorded", B.started.slice(0, 19).replace("T", " ") + " UTC"],
+              ["API cost", money(s.cost)],
+              ["Latency p50 / p95", s.p50 + " / " + s.p95 + " ms"],
+              ["Cached / total", s.cached + " / " + s.n],
+              ["Commit", B.git?.slice(0, 12) || "Local"],
+            ]
+              .map(
+                ([k, v]) =>
+                  `<div class="check"><span>${k}</span><strong>${e(v)}</strong></div>`,
+              )
+              .join(
+                "",
+              )}<details><summary>Configuration and hashes</summary>${json({ target: B.config, configHash: B.config_hash, datasetHash: B.dataset_hash, git: B.git })}</details></section></div>` +
+            metrics(null, B) +
+            caseTable(null, B);
+        }
+        $("app").innerHTML = html;
+        $("foot").textContent =
+          "Recorded results · " +
+          B.started.slice(0, 10) +
+          " UTC · " +
+          B.config.type +
+          " target · " +
+          money(s.cost) +
+          " API cost · " +
+          (B.git?.slice(0, 8) || "Local snapshot") +
+          " · Synthetic cases only. These results measure known behavior.";
+        for (let id of ["a", "b"])
+          if ($(id)) $(id).onchange = (ev) => change(id, +ev.target.value);
+        if ($("preset"))
+          $("preset").onclick = () => {
+            a = a === 1 && b === 2 ? 2 : 1;
+            b = a + 1;
+            filter = "";
+            render();
+            $("preset").focus();
+          };
+        if ($("sort"))
+          $("sort").onchange = (ev) => {
+            sort = ev.target.value;
+            render();
+            $("sort").focus();
+          };
+        document.querySelectorAll("[data-kind]").forEach(
+          (el) =>
+            (el.onclick = () => {
+              filter = el.dataset.kind;
+              render();
+              document
+                .querySelector('[data-kind="' + filter + '"]')
+                .focus({ preventScroll: true });
+            }),
+        );
+        document
+          .querySelectorAll("[data-case]")
+          .forEach((el) => (el.onclick = () => openCase(el.dataset.case)));
+        document.querySelectorAll("[data-run]").forEach(
+          (el) =>
+            (el.onclick = () => {
+              const next = +el.dataset.run;
+              if (next === a) a = b;
+              b = next;
+              go("detail");
+            }),
+        );
+      }
+      render();
+    </script>
+  </body>
+</html>
