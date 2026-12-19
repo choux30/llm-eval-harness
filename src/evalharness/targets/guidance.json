@@ -1,0 +1,157 @@
+{
+  "reviewed": "2026-12-16",
+  "sources": {
+    "series": {
+      "name": "Understanding your CP2000 series notice",
+      "url": "https://www.irs.gov/individuals/understanding-your-cp2000-series-notice"
+    },
+    "topic": {
+      "name": "IRS Topic 652",
+      "url": "https://www.irs.gov/taxtopics/tc652"
+    }
+  },
+  "cards": {
+    "proposal": [
+      "series",
+      "Why you received this notice",
+      "A CP2000 proposes changes to a return. It is not a bill.",
+      "owe due immediately balance final bill pay now proposal invoice demand"
+    ],
+    "match": [
+      "topic",
+      "Opening paragraphs",
+      "The IRS checks amounts reported by banks, employers and other payers against the amounts on the return. A mismatch can trigger a CP2000.",
+      "why mismatch wages interest compare w-2 bank income reported difference 1099"
+    ],
+    "outcome": [
+      "series",
+      "Why you received this notice",
+      "A difference can raise the tax, lower it or leave it unchanged.",
+      "always increase refund same higher lower necessarily tax unchanged effect change result"
+    ],
+    "date": [
+      "series",
+      "What you need to do",
+      "Use the reply date printed on the notice.",
+      "deadline date when respond reply time due timing by"
+    ],
+    "no_form": [
+      "series",
+      "What you need to do",
+      "If the notice has no response form, follow the instructions in that notice.",
+      "missing no form enclosed absent packet"
+    ],
+    "no_amend": [
+      "series",
+      "What you need to do",
+      "If you agree and have no other income, credits or expenses to report, follow the notice instructions. You do not need to amend the return.",
+      "agree nothing else changes amend amended only 1040-x amendment required"
+    ],
+    "amend": [
+      "series",
+      "Amend your return",
+      "If the notice is correct and you have other income, credits or expenses to report, write CP2000 at the top of Form 1040-X and include the completed form with the notice response form.",
+      "agree additional another separate extra income expenses changes amend amended 1040-x amendment new deduction omitted credit"
+    ],
+    "joint": [
+      "topic",
+      "Responding to the notice",
+      "When both spouses agree with the proposal on a joint return, both must sign the response form.",
+      "joint jointly spouses married sign signatures agree names signature"
+    ],
+    "dispute": [
+      "topic",
+      "Responding to the notice",
+      "If you disagree with any part of the proposal and have a response form, mark it accordingly. Return it with a signed explanation and any supporting documents you want the IRS to review.",
+      "disagree dispute part supporting documents signed statement some challenge disagreeing contested objects contest challenge documentation"
+    ],
+    "more_time": [
+      "series",
+      "Get help",
+      "You can ask for more time by sending an extension request through one of the listed reply options.",
+      "extension extra time request documents waiting longer postpone"
+    ],
+    "paid": [
+      "topic",
+      "Responding to the notice",
+      "If you pay online and the notice includes a response form, you still need to complete, sign, date and return the form by the due date.",
+      "paid online payment still send form internet electronic"
+    ],
+    "methods": [
+      "series",
+      "How to reply",
+      "The IRS lists document upload, fax and mail as ways to reply.",
+      "methods send how submit options fax upload mail channels ways delivery transmit submission"
+    ],
+    "authorize": [
+      "series",
+      "Get help",
+      "To let someone contact the IRS about this notice, fill in the authorization section of the response form.",
+      "permission authorize authorization discuss contact behalf helper"
+    ],
+    "summary": [
+      "topic",
+      "Opening paragraphs",
+      "The first page summarizes the proposed tax changes, gives a number for help and outlines how to respond.",
+      "first page summary help phone number assistance call overview"
+    ],
+    "format": [
+      "series",
+      "How to reply → Upload",
+      "The IRS upload tool accepts scans or photos in JPG, PNG or PDF format.",
+      "file format scans photos image jpeg jpg png pdf accepted types"
+    ],
+    "plan": [
+      "topic",
+      "Responding to the notice",
+      "A filer who agrees can apply for a long-term payment plan. If approved, a fee may apply.",
+      "installment agreement payment plan monthly fee installments"
+    ],
+    "plan_form": [
+      "topic",
+      "Responding to the notice",
+      "Applying for a long-term payment plan does not replace a required response. Complete, sign, date and return the enclosed response form by the deadline.",
+      "apply plan still form installment send return"
+    ],
+    "no_reply": [
+      "series",
+      "What you need to do",
+      "If there is no reply or the difference remains unresolved, the IRS may send a follow-up notice and a bill.",
+      "ignore unanswered no reply never respond silence happens unresolved"
+    ],
+    "compare": [
+      "topic",
+      "The CP2000 provides",
+      "The notice lists amounts from the original or processed amended return alongside amounts the payer reported to the IRS.",
+      "figures amounts find compare shown listed sides payer original processed"
+    ],
+    "interest": [
+      "topic",
+      "Responding to the notice",
+      "Interest on an amount due continues to build until that amount is paid in full.",
+      "accrue interest grows waiting balance outstanding stop"
+    ]
+  },
+  "titles": {
+    "proposal": "Is this a bill?",
+    "match": "Why the amounts were flagged",
+    "outcome": "How the tax could change",
+    "date": "Which date matters",
+    "no_form": "When there is no form",
+    "no_amend": "When the notice covers everything",
+    "amend": "When another item needs reporting",
+    "joint": "Who signs a joint response",
+    "dispute": "How to explain a disagreement",
+    "more_time": "How to ask for more time",
+    "paid": "After an online payment",
+    "methods": "Ways to send a response",
+    "authorize": "Permission to discuss the notice",
+    "summary": "Where to start reading",
+    "format": "Accepted upload formats",
+    "plan": "Paying in installments",
+    "plan_form": "Responding after applying for a plan",
+    "no_reply": "If the issue remains open",
+    "compare": "Which figures appear",
+    "interest": "When interest stops"
+  }
+}
