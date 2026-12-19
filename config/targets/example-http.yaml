@@ -1,0 +1,13 @@
+type: http
+version: "1.0"
+endpoint_env: EVAL_ENDPOINT
+key_env: EVAL_API_KEY
+model: example
+prompt_version: v1
+temperature: 0
+seed: 42
+max_cost_per_attempt: 0.01
+budget: 1.0
+concurrency: 4
+timeout: 30
+retries: 2

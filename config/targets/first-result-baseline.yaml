@@ -1,0 +1,3 @@
+type: local
+strategy: first
+version: "1.0"
