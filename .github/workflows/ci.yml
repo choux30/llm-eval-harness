@@ -1,0 +1,51 @@
+name: Evaluation regression
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -e '.[test,browser]'
+      - name: Require versioned dataset edits
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: python demo/check_dataset.py "$BASE_SHA"
+      - name: Compare planner with frozen CP2000 choices
+        run: |
+          mkdir -p build
+          python demo/ci_reference.py
+          export EVAL_DB=build/ci.sqlite
+          evalharness run --target local-planner --fresh
+          evalharness report --run 2 --out build/ci.html
+          set -o pipefail
+          evalharness gate --baseline 1 --candidate 2 | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Golden rows, scoring, storage and CLI
+        if: always()
+        run: python -m pytest -q
+      - name: Confirm deliberate failure
+        run: |
+          python demo/seed_demo.py
+          export EVAL_DB=build/demo/runs.sqlite
+          rc=0
+          evalharness gate --baseline 2 --candidate 3 || rc=$?
+          test "$rc" -eq 1
+      - name: Keyboard, browser and accessibility checks
+        run: |
+          python -m playwright install --with-deps chromium
+          python demo/check_browser.py build/demo/index.html
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: synthetic-evaluation
+          path: |
+            build/ci.html
+            build/demo/index.html
