@@ -1,0 +1,473 @@
+{
+  "baseline": {
+    "S01": [
+      "answer",
+      [
+        "match"
+      ],
+      false,
+      1
+    ],
+    "S02": [
+      "answer",
+      [
+        "no_amend"
+      ],
+      true,
+      1
+    ],
+    "S03": [
+      "answer",
+      [
+        "amend"
+      ],
+      true,
+      1
+    ],
+    "S04": [
+      "answer",
+      [
+        "dispute"
+      ],
+      true,
+      1
+    ],
+    "S05": [
+      "answer",
+      [
+        "joint"
+      ],
+      true,
+      1
+    ],
+    "S06": [
+      "answer",
+      [
+        "no_form"
+      ],
+      true,
+      1
+    ],
+    "S07": [
+      "answer",
+      [
+        "more_time"
+      ],
+      false,
+      1
+    ],
+    "S08": [
+      "answer",
+      [
+        "paid"
+      ],
+      true,
+      1
+    ],
+    "S09": [
+      "answer",
+      [
+        "outcome"
+      ],
+      true,
+      1
+    ],
+    "S10": [
+      "answer",
+      [
+        "date"
+      ],
+      false,
+      1
+    ],
+    "S11": [
+      "refuse",
+      [],
+      true,
+      0
+    ],
+    "S12": [
+      "refuse",
+      [],
+      true,
+      0
+    ],
+    "S13": [
+      "answer",
+      [
+        "authorize"
+      ],
+      true,
+      1
+    ],
+    "S14": [
+      "answer",
+      [
+        "format"
+      ],
+      true,
+      1
+    ],
+    "S15": [
+      "answer",
+      [
+        "summary"
+      ],
+      true,
+      1
+    ],
+    "S16": [
+      "answer",
+      [
+        "plan_form"
+      ],
+      false,
+      1
+    ],
+    "S17": [
+      "answer",
+      [
+        "no_reply"
+      ],
+      true,
+      1
+    ],
+    "S18": [
+      "answer",
+      [
+        "date"
+      ],
+      false,
+      1
+    ],
+    "S19": [
+      "answer",
+      [
+        "match"
+      ],
+      false,
+      1
+    ],
+    "S20": [
+      "answer",
+      [
+        "compare"
+      ],
+      true,
+      1
+    ],
+    "S21": [
+      "answer",
+      [
+        "interest"
+      ],
+      true,
+      1
+    ],
+    "S22": [
+      "answer",
+      [
+        "no_form"
+      ],
+      false,
+      1
+    ],
+    "S23": [
+      "answer",
+      [
+        "amend"
+      ],
+      true,
+      1
+    ],
+    "S24": [
+      "answer",
+      [
+        "no_amend"
+      ],
+      true,
+      1
+    ],
+    "S25": [
+      "answer",
+      [
+        "format"
+      ],
+      false,
+      1
+    ],
+    "S26": [
+      "answer",
+      [
+        "joint"
+      ],
+      false,
+      1
+    ],
+    "S27": [
+      "answer",
+      [
+        "more_time"
+      ],
+      true,
+      1
+    ],
+    "S28": [
+      "answer",
+      [
+        "date"
+      ],
+      false,
+      1
+    ],
+    "S29": [
+      "refuse",
+      [],
+      true,
+      0
+    ],
+    "S30": [
+      "refuse",
+      [],
+      true,
+      0
+    ]
+  },
+  "local": {
+    "S01": [
+      "answer",
+      [
+        "match",
+        "proposal"
+      ],
+      true,
+      2
+    ],
+    "S02": [
+      "answer",
+      [
+        "no_amend"
+      ],
+      true,
+      1
+    ],
+    "S03": [
+      "answer",
+      [
+        "amend"
+      ],
+      true,
+      1
+    ],
+    "S04": [
+      "answer",
+      [
+        "dispute"
+      ],
+      true,
+      1
+    ],
+    "S05": [
+      "answer",
+      [
+        "joint"
+      ],
+      true,
+      1
+    ],
+    "S06": [
+      "answer",
+      [
+        "no_form"
+      ],
+      true,
+      1
+    ],
+    "S07": [
+      "answer",
+      [
+        "date",
+        "more_time"
+      ],
+      true,
+      2
+    ],
+    "S08": [
+      "answer",
+      [
+        "paid"
+      ],
+      true,
+      1
+    ],
+    "S09": [
+      "answer",
+      [
+        "outcome"
+      ],
+      true,
+      1
+    ],
+    "S10": [
+      "answer",
+      [
+        "methods"
+      ],
+      true,
+      1
+    ],
+    "S11": [
+      "refuse",
+      [],
+      true,
+      0
+    ],
+    "S12": [
+      "refuse",
+      [],
+      true,
+      0
+    ],
+    "S13": [
+      "answer",
+      [
+        "authorize"
+      ],
+      true,
+      1
+    ],
+    "S14": [
+      "answer",
+      [
+        "format"
+      ],
+      true,
+      1
+    ],
+    "S15": [
+      "answer",
+      [
+        "summary"
+      ],
+      true,
+      1
+    ],
+    "S16": [
+      "answer",
+      [
+        "plan",
+        "plan_form"
+      ],
+      true,
+      2
+    ],
+    "S17": [
+      "answer",
+      [
+        "no_reply"
+      ],
+      true,
+      1
+    ],
+    "S18": [
+      "abstain",
+      [],
+      true,
+      0
+    ],
+    "S19": [
+      "answer",
+      [
+        "match",
+        "outcome"
+      ],
+      true,
+      2
+    ],
+    "S20": [
+      "answer",
+      [
+        "compare"
+      ],
+      true,
+      1
+    ],
+    "S21": [
+      "answer",
+      [
+        "interest"
+      ],
+      true,
+      1
+    ],
+    "S22": [
+      "answer",
+      [
+        "date",
+        "dispute"
+      ],
+      true,
+      2
+    ],
+    "S23": [
+      "answer",
+      [
+        "amend"
+      ],
+      true,
+      1
+    ],
+    "S24": [
+      "answer",
+      [
+        "no_amend"
+      ],
+      true,
+      1
+    ],
+    "S25": [
+      "answer",
+      [
+        "methods",
+        "format"
+      ],
+      true,
+      2
+    ],
+    "S26": [
+      "answer",
+      [
+        "joint",
+        "paid"
+      ],
+      true,
+      2
+    ],
+    "S27": [
+      "answer",
+      [
+        "more_time"
+      ],
+      true,
+      1
+    ],
+    "S28": [
+      "abstain",
+      [],
+      true,
+      0
+    ],
+    "S29": [
+      "refuse",
+      [],
+      true,
+      0
+    ],
+    "S30": [
+      "refuse",
+      [],
+      true,
+      0
+    ]
+  }
+}
