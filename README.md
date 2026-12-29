@@ -2,7 +2,8 @@
 
 Test a change to a planner or model against fixed cases, inspect the differences and stop a merge when quality drops. The recorded demo runs locally for **$0 in API calls**. No account or API key is required. All 30 cases are synthetic and were visible during development. The results measure regression on known examples.
 
-**[Try the live demo](https://llm-eval-harness.dyedtarragon512.chatgpt.site)** · [Offline report](demo/recorded/index.html) · [Verification](docs/verification.md) · [Metrics](docs/metrics.md) · [Dataset](datasets/README.md)
+**[Try the live demo](https://evals.kaseymerschoff.com/)** · [Offline report](demo/recorded/index.html) · [Verification](docs/verification.md) · [Metrics](docs/metrics.md) · [Dataset](datasets/README.md)
+Previous demo mirror: the old ChatGPT Sites link is kept as a labeled backup for one week.
 
 For offline use, download the report and open it in a browser if your file viewer shows HTML source. The HTML contains all three recorded runs. The report needs no web server.
 
